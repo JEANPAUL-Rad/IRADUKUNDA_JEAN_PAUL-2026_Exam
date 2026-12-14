@@ -6,24 +6,17 @@ data:
   prometheus.yml: |
     global:
       scrape_interval: 15s
-    evaluation_interval: 15s
-    external_labels:
-      cluster: minikube
+      external_labels:
+        cluster: minikube
+    rule_files: []
     scrape_configs:
       - job_name: prometheus
         static_configs:
           - targets: ['localhost:9090']
       - job_name: bmi-calculator
         metrics_path: /metrics
-        kubernetes_sd_configs:
-          - role: endpoints
-        relabel_configs:
-          - source_labels: [__meta_kubernetes_service_label_app]
-            action: keep
-            regex: bmi-calculator
-          - source_labels: [__meta_kubernetes_endpoint_port_name]
-            action: keep
-            regex: http
+        static_configs:
+          - targets: ['bmi-calculator-service.default.svc.cluster.local:3000']
 ---
 apiVersion: apps/v1
 kind: Deployment
