@@ -37,4 +37,41 @@ This project was developed by JashGro. If you have any questions or comments, fe
 
 ![Visitor Count](https://profile-counter.glitch.me/BlackHatDevX/count.svg)
 
+## DevOps Assessment
+
+### Run locally
+
+```bash
+npm ci
+npm start
+```
+
+The app listens on port 3000. Use `/health` for the HTTP health check and `/metrics` for Prometheus metrics.
+
+### Docker
+
+```bash
+docker build -t docker.io/jeanpaul60001/iradukunda-jean-paul-2026-exam:latest .
+docker run --rm -p 3000:3000 docker.io/jeanpaul60001/iradukunda-jean-paul-2026-exam:latest
+```
+
+### Kubernetes and monitoring
+
+The manifests in `k8s/` deploy two app replicas, expose the app on NodePort 30080, and run Prometheus on NodePort 30090.
+
+```bash
+kubectl apply -f k8s/
+kubectl rollout status deployment/bmi-calculator-deployment
+minikube service bmi-calculator-service --url
+minikube service prometheus --url
+```
+
+### Jenkins setup
+
+Create a Jenkins Pipeline job pointing at this repository and add a Jenkins username/password credential with ID `dockerhub-credentials`. Use a Docker Hub access token as the credential password. The Jenkins agent must have Docker access and a `kubectl` context configured for the target cluster. The `Jenkinsfile` installs dependencies, runs the test command (currently no tests are defined), audits production dependencies, builds and pushes versioned plus `latest` images, then applies the Kubernetes manifests and waits for rollout.
+
+### Tests
+
+Add Node.js tests under `test/`; `npm test` uses Node's built-in test runner.
+
 

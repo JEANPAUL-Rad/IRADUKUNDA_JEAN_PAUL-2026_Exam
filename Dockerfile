@@ -1,20 +1,13 @@
-# Use the official Node.js slim image as the base
-FROM node
+FROM node:24-alpine
 
-# Create and set the working directory
+ENV NODE_ENV=production
 WORKDIR /app
 
-# Copy package.json and package-lock.json (if present)
 COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
 
-# Install project dependencies
-RUN npm install
+COPY --chown=node:node . .
+USER node
 
-# Copy the rest of the application code
-COPY . .
-
-# Expose the application port
 EXPOSE 3000
-
-# Define the container startup command
 CMD ["node", "server.js"]
