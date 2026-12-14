@@ -7,10 +7,7 @@ pipeline {
         K8S_DEPLOYMENT = 'bmi-calculator-deployment'
     }
 
-    options {
-        timestamps()
-        disableConcurrentBuilds()
-    }
+
 
     stages {
         stage('Checkout') {
