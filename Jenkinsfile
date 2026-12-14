@@ -57,12 +57,13 @@ pipeline {
             }
         }
 
-        stage('Deploy to Kubernetes') {
+       stage('Deploy to Kubernetes') {
             steps {
                 sh '''
-                    kubectl apply -f k8s/
-                    kubectl set image deployment/$K8S_DEPLOYMENT bmi-calculator=$IMAGE_NAME:$BUILD_NUMBER -n $K8S_NAMESPACE
-                    kubectl rollout status deployment/$K8S_DEPLOYMENT -n $K8S_NAMESPACE --timeout=180s
+                kubectl apply -f k8s/deployment.yaml
+                kubectl apply -f k8s/service.yaml
+                kubectl rollout restart deployment/iradukunda-jean-paul-2026-exam
+                kubectl rollout status deployment/iradukunda-jean-paul-2026-exam
                 '''
             }
         }
